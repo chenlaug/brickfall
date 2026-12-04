@@ -10,6 +10,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var dir: float = Input.get_axis("left","right")
 	position.x += dir * speed * delta
+	_clamp_to_screen()
 
 func _clamp_to_screen() -> void:
 	var view: Rect2 = get_canvas_transform().affine_inverse() * get_viewport_rect()
