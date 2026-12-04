@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://dopr71idufjt5"]
+
+[ext_resource type="PackedScene" uid="uid://cj3wku3y2c7c2" path="res://Objects/Paddle/Paddle.tscn" id="1_pmsrx"]
+[ext_resource type="Script" uid="uid://ciujhnf2mtuk6" path="res://Objects/Main/main.gd" id="1_smr3f"]
+[ext_resource type="PackedScene" uid="uid://d1y5lcu6q576" path="res://Objects/Brick/StrongBrick/StrongBrick.tscn" id="3_u0isx"]
+[ext_resource type="PackedScene" uid="uid://dfiqyxku6doet" path="res://Objects/Ball/ball.tscn" id="3_uxq8m"]
+[ext_resource type="PackedScene" uid="uid://b6dt5ptort52o" path="res://Objects/Brick/Brick.tscn" id="4_cjv5y"]
+[ext_resource type="PackedScene" uid="uid://c0dj88vdnjjcd" path="res://Hud/Hud.tscn" id="6_4ra6j"]
+[ext_resource type="Script" uid="uid://qbom8paqbrqm" path="res://Effects/shakeCamera.gd" id="6_cja4a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(20, 750)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(20, 737)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
+size = Vector2(1281, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0u6y"]
+size = Vector2(1684, 20)
+
+[node name="Main" type="Node2D" unique_id=49139938]
+script = ExtResource("1_smr3f")
+brickScene = ExtResource("4_cjv5y")
+strong_brick_scene = ExtResource("3_u0isx")
+
+[node name="Walls" type="Node2D" parent="." unique_id=957432284]
+
+[node name="LeftWall" type="StaticBody2D" parent="Walls" unique_id=1020570266]
+position = Vector2(-4, 361)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall" unique_id=625275039]
+position = Vector2(-10, -9)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="RightWall" type="StaticBody2D" parent="Walls" unique_id=1368569094]
+position = Vector2(521, 361)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall" unique_id=314194085]
+position = Vector2(767, -10.5)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="TopWall" type="StaticBody2D" parent="Walls" unique_id=1087305702]
+position = Vector2(649, 186)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/TopWall" unique_id=1036244168]
+position = Vector2(-9.5, -199)
+shape = SubResource("RectangleShape2D_57qmd")
+
+[node name="DeathZone" type="Area2D" parent="." unique_id=34255024]
+position = Vector2(648, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZone" unique_id=1569324428]
+position = Vector2(-2, 389)
+shape = SubResource("RectangleShape2D_d0u6y")
+
+[node name="Bricks" type="Node2D" parent="." unique_id=1651862241]
+
+[node name="Paddle" parent="." unique_id=2042945940 instance=ExtResource("1_pmsrx")]
+position = Vector2(647, 674)
+
+[node name="Ball" parent="." unique_id=4708630 instance=ExtResource("3_uxq8m")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=31506810]
+position = Vector2(-3, 0)
+anchor_mode = 0
+script = ExtResource("6_cja4a")
+
+[node name="Hud" parent="." unique_id=1131912010 instance=ExtResource("6_4ra6j")]
+
+[connection signal="body_entered" from="DeathZone" to="." method="_on_death_zone_body_entered"]

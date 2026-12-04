@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cj3wku3y2c7c2"]
+
+[ext_resource type="Script" uid="uid://dj2qtrxsbt6ex" path="res://Objects/Paddle/paddle.gd" id="1_xcatb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xcatb"]
+size = Vector2(120, 20)
+
+[node name="Paddle" type="CharacterBody2D" unique_id=2042945940]
+script = ExtResource("1_xcatb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=585715852]
+shape = SubResource("RectangleShape2D_xcatb")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=1804976484]
+offset_left = -60.0
+offset_top = -10.0
+offset_right = 60.0
+offset_bottom = 10.0

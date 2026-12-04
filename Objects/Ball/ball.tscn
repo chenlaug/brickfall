@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dfiqyxku6doet"]
+
+[ext_resource type="Script" uid="uid://lbwm8lhu3xob" path="res://Objects/Ball/ball.gd" id="1_rixfe"]
+[ext_resource type="Script" uid="uid://c6ndlyjcwfumb" path="res://Objects/Ball/line_2d.gd" id="2_oqpbd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+
+[sub_resource type="Curve" id="Curve_oqpbd"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Ball" type="CharacterBody2D" unique_id=4708630]
+script = ExtResource("1_rixfe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1636287747]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1285238059]
+width_curve = SubResource("Curve_oqpbd")
+default_color = Color(0.7058824, 0.48235294, 0.46666667, 1)
+script = ExtResource("2_oqpbd")

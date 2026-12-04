@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d1y5lcu6q576"]
+
+[ext_resource type="Script" uid="uid://dow7i6d80s8kh" path="res://Objects/Brick/StrongBrick/strong_brick.gd" id="1_s3yhw"]
+[ext_resource type="PackedScene" uid="uid://b4bfeggcvih8q" path="res://Effects/brick_particles.tscn" id="2_m056n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s3yhw"]
+size = Vector2(100, 30)
+
+[node name="StrongBrick" type="StaticBody2D" unique_id=1941077163]
+script = ExtResource("1_s3yhw")
+health_colors = Array[Color]([Color(0, 1, 0, 1), Color(1, 0.49803922, 0, 1), Color(1, 0, 0, 1)])
+maxHealth = 3
+points = 30
+baseColor = Color(0, 1, 0, 1)
+particles_scene = ExtResource("2_m056n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1039190435]
+shape = SubResource("RectangleShape2D_s3yhw")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=1934938538]
+offset_left = -50.0
+offset_top = -15.0
+offset_right = 50.0
+offset_bottom = 15.0
