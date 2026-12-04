@@ -55,11 +55,10 @@ res://
 
 ### Download
 
-Grab the latest version for **Windows** or **macOS** on the [Releases page](../../releases/latest).
+Play it in your browser on [itch.io](https://lilshuriken.itch.io/brickfall), or grab the latest version for **Windows** or **macOS** on the [Releases page](https://github.com/chenlaug/brickfall/releases).
 
 - **Windows**: if SmartScreen shows a warning, click *More info* then *Run anyway*.
 - **macOS**: the app isn't signed, so macOS may block it the first time. Go to *System Settings > Privacy & Security* and click *Open Anyway*.
-
 ### Run from source
 
 1. Install [Godot 4](https://godotengine.org/download)
