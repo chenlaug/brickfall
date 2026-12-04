@@ -17,5 +17,5 @@ mono_crash.*.json
 
 # custom 
 /Trailer
-/Build
+/Build/
 /.idea
